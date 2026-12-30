@@ -183,17 +183,7 @@ Four files adapt estimates from PaperLib under the [Apache License 2.0](LICENSE-
 
    Since $\phi(2\varepsilon)\to 0$ as $\varepsilon\downarrow 0$, we have [uniform convergence](Orlicz/ApproxUniform.lean#L32) of $\phi_\varepsilon$ to $\phi$ on $[0,\infty)$. The other two uniform limits in Lemma 4.3 follow from (4.7) and (4.8).
 
-4. **Theorem 2.6, p. 20.** The proof states that for each fixed $i$ the normalized flow $M_{t,i}$ converges smoothly to $M_i$ as $t\to\infty$. Theorem 2.1 only asserts smooth subconvergence, which is all we need. For each $i$ we choose times $t_{i,j}\to\infty$ such that
-
-   $\displaystyle M_{t_{i,j},i}\longrightarrow M_i=\partial K_i \quad\text{smoothly as }j\to\infty.$
-
-   Each [limit body](Orlicz/EvenMeasures.lean#L44) $K_i$ satisfies the stationary equation on p. 20. The diameter and volume estimates yield $0<a\leq h_{K_i}\leq b$ for all large $i$, regardless of which limit we choose.
-
-   On $[a,b]$ the function $s\mapsto s/\varphi(s)$ has a positive minimum and a finite maximum. Since $\mu_{f_i}(\mathbb{S}^n)\to\mu(\mathbb{S}^n)>0$, we obtain [uniform bounds](Orlicz/EvenMeasures.lean#L84) for all sufficiently large $i$,
-
-   $\displaystyle 0<\lambda\leq\int_{\mathbb{S}^n}\frac{h_{K_i}}{\varphi(h_{K_i})}\thinspace d\mu_{f_i}\leq\Lambda.$
-
-   The constants $\lambda$ and $\Lambda$ depend on $a,b,\varphi$ and $\mu(\mathbb{S}^n)$. We can now [pass to a subsequence](Orlicz/Measures.lean#L26) of the bodies $K_i$ as $i\to\infty$ and obtain a solution of (1.1).
+4. **Theorem 2.6, p. 20.** The proof states that for each fixed $i$ the normalized flow $M_{t,i}$ converges smoothly to $M_i$ as $t\to\infty$. Theorem 2.1 only asserts smooth subconvergence, which is all we need.
 
 5. **Assumption 5.1, p. 21.** A normalization factor is missing in the example. With the convention on p. 21, $\sigma_k(1,\ldots,1)=\binom{n}{k}$. To satisfy $F(1,\ldots,1)=1$, take the [normalized function](Orlicz/ChristoffelElementary.lean#L24) $F=(\sigma_k/\binom{n}{k})^{1/k}$. The statement and proof of Theorem 5.1 are unchanged.
 
