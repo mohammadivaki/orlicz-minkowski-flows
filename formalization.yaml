@@ -1,0 +1,193 @@
+paper:
+  title: "Orlicz–Minkowski flows"
+  authors:
+    - "Paul Bryan"
+    - "Mohammad N. Ivaki"
+    - "Julian Scheuer"
+  journal: "Calculus of Variations and Partial Differential Equations"
+  volume: 60
+  article_number: "41"
+  year: 2021
+  doi: "10.1007/s00526-020-01886-3"
+  version_formalized: "Journal article (2021), 25 pages"
+
+formalization:
+  status: "Theorem 2.3 holds for subsequences. Full convergence follows under a gradient inequality and fails in general, as shown by a formalized counterexample in dimension two."
+  lean_version: "leanprover/lean4:v4.37.0"
+  parabolic_curvature_equations_rev: "ecdf76c850430f8bfadd9f6d1077afb138571d32"
+  christoffel_minkowski_flows_rev: "e518bbe000a462e6dac9d06202b9f852d061632e"
+  paperlib_rev: "a83cc06f548cf3e81555fba2de928e8d66fbe8e5"
+  tauceti_rev: "8da081f38942c3b2b4930ac863f772106d6ef9d8"
+  mathlib_rev: "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
+  library: "Orlicz"
+  library_modules: 287
+  source_lines: 32176
+  declaration_entries: 4144
+  theorem_declarations: 3081
+  identical_repetitions: 13
+  identical_to_imports: 2
+  runtime_implementations: 0
+  kernel_replayed: 4129
+  principal_statement_types_checked: 14
+  main_proofs_traced: 38
+  proof_dependencies_checked: 337
+  sorry_count: 0
+  admit_count: 0
+  custom_axioms: []
+  axioms_used:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  verification_command: "env LEAN_NUM_THREADS=1 lake build && lake env lean -j1 Verify.lean && lake env lean --run Replay.lean"
+
+results:
+  - paper_ref: "Theorem 2.1"
+    declarations:
+      - "Orlicz.theorem_2_1_geometric"
+    file: "Orlicz/Flows.lean"
+  - paper_ref: "Theorem 2.1, four alternatives"
+    declarations:
+      - "Orlicz.theorem_2_1"
+      - "Orlicz.lemma_3_3"
+    file: "Orlicz/EvenFlow.lean"
+  - paper_ref: "Remark 2.2"
+    declarations:
+      - "Orlicz.remark_2_2_a"
+      - "Orlicz.remark_2_2_b"
+      - "Orlicz.remark_2_2_c"
+      - "Orlicz.remark_2_2_d"
+      - "Orlicz.remark_2_2_integral"
+    file: "Orlicz/EvenPowers.lean"
+  - paper_ref: "Theorem 2.3, prescribed initial embedding"
+    declarations:
+      - "Orlicz.theorem_2_3_geometric_subsequence"
+    file: "Orlicz/Flows.lean"
+    scope: "Long-time existence and smooth subconvergence"
+  - paper_ref: "Counterexample to full convergence in Theorem 2.3"
+    declarations:
+      - "Orlicz.theorem_2_3_counterexample"
+      - "Orlicz.theorem_2_3_full_convergence_false"
+      - "Orlicz.theorem_2_3_limit_set"
+      - "Orlicz.Counter.arc_formula"
+    file: "Orlicz/Counterexample.lean"
+    scope: "One prescribed embedding in dimension two. The smooth subsequential limits form a nontrivial arc of stationary translates. All solutions have the same support at every time and none converges pointwise."
+  - paper_ref: "Theorem 2.3, prescribed initial embedding and gradient inequality"
+    declarations:
+      - "Orlicz.theorem_2_3_geometric_of_gradient"
+    file: "Orlicz/Flows.lean"
+    scope: "Full convergence under an additional hypothesis"
+  - paper_ref: "Remark 2.4"
+    declarations:
+      - "Orlicz.remark_2_4_subsequence"
+    file: "Orlicz/Flows.lean"
+    scope: "Existence of a stationary solution by smooth subconvergence"
+  - paper_ref: "Theorem 2.6"
+    declarations:
+      - "Orlicz.theorem_2_6_even"
+    file: "Orlicz/MeasureEquality.lean"
+  - paper_ref: "Theorem 2.7"
+    declarations:
+      - "Orlicz.theorem_2_7_general"
+      - "Orlicz.theorem_2_7_group"
+      - "Orlicz.theorem_2_7_symmetric"
+    file: "Orlicz/MeasureEquality.lean"
+  - paper_ref: "Power laws in the abstract"
+    declarations:
+      - "Orlicz.theorem_2_1_power_geometric"
+      - "Orlicz.theorem_2_6_power"
+      - "Orlicz.theorem_2_7_power"
+    file: "Orlicz/Powers.lean"
+  - paper_ref: "Section 3.1, principal frame identities"
+    declarations:
+      - "Orlicz.principal_identities"
+    file: "Orlicz/PrincipalProof.lean"
+  - paper_ref: "Lemma 3.1"
+    declarations:
+      - "Orlicz.Regularity.lemma_3_1"
+    file: "Orlicz/RegularityEvolution.lean"
+  - paper_ref: "Lemma 3.2"
+    declarations:
+      - "Orlicz.Path.lemma_3_2"
+      - "Orlicz.Path.lemma_3_2_local"
+    file: "Orlicz/Motion.lean"
+  - paper_ref: "Equations (3.3)–(3.5)"
+    declarations:
+      - "Orlicz.eq_3_3"
+      - "Orlicz.eq_3_4"
+      - "Orlicz.eq_3_5"
+      - "Orlicz.lemma_3_2_equality"
+    file: "Orlicz/Dissipation.lean"
+  - paper_ref: "Lemma 3.4"
+    declarations:
+      - "Orlicz.Regularity.lemma_3_4"
+    file: "Orlicz/RegularityLower.lean"
+  - paper_ref: "Lemma 3.5"
+    declarations:
+      - "Orlicz.Regularity.lemma_3_5"
+    file: "Orlicz/RegularityUpper.lean"
+  - paper_ref: "Lemma 3.6"
+    declarations:
+      - "Orlicz.Regularity.lemma_3_6"
+      - "Orlicz.Regularity.principal_curvatures"
+    file: "Orlicz/Regularity.lean"
+  - paper_ref: "Section 3.2, limits of subsequences"
+    declarations:
+      - "Orlicz.Path.subconvergence"
+      - "Orlicz.Path.normalized_limit"
+    file: "Orlicz/Convergence.lean"
+  - paper_ref: "Section 3.2, angle estimate"
+    declarations:
+      - "Orlicz.Path.angle"
+    file: "Orlicz/Angle.lean"
+  - paper_ref: "Section 3.2, length argument"
+    declarations:
+      - "Orlicz.Path.full_limit"
+    file: "Orlicz/Local.lean"
+    scope: "Requires the local gradient inequality near the chosen subsequential limit"
+  - paper_ref: "Section 3.2, failure of the local gradient inequality for smooth speeds"
+    declarations:
+      - "Orlicz.Flat.failure_at_sphere"
+      - "Orlicz.gradient_obstruction"
+    file: "Orlicz/Flat.lean"
+  - paper_ref: "Equations (4.5)–(4.6)"
+    declarations:
+      - "Orlicz.Approx.eq45"
+      - "Orlicz.Approx.eq46_large"
+      - "Orlicz.Approx.eq46_uniform"
+    file: "Orlicz/ApproxEnergy.lean"
+  - paper_ref: "Lemma 4.3"
+    declarations:
+      - "Orlicz.Approx.lemma43_energy"
+      - "Orlicz.Approx.lemma43_inv"
+      - "Orlicz.Approx.lemma43_ratio"
+    file: "Orlicz/ApproxUniform.lean"
+  - paper_ref: "Lemma 4.4"
+    declarations:
+      - "Orlicz.Approx.lemma44"
+    file: "Orlicz/ApproxSegments.lean"
+  - paper_ref: "Lemma 4.5"
+    declarations:
+      - "Orlicz.Approx.lemma45"
+      - "Orlicz.Approx.lemma45_fixed"
+    file: "Orlicz/Approx.lean"
+  - paper_ref: "Proposition 4.6 and Corollary 4.7"
+    declarations:
+      - "Orlicz.proposition_4_6"
+      - "Orlicz.corollary_4_7"
+    file: "Orlicz/Perturbation.lean"
+  - paper_ref: "Section 4.3, passage to the limit"
+    declarations:
+      - "Orlicz.weak_limit"
+    file: "Orlicz/Selection.lean"
+  - paper_ref: "Assumption 5.1, normalized example"
+    declarations:
+      - "Orlicz.Christoffel.elementary"
+    file: "Orlicz/ChristoffelElementary.lean"
+  - paper_ref: "Theorem 5.1"
+    declarations:
+      - "Orlicz.Christoffel.theorem_5_1"
+    file: "Orlicz/Christoffel.lean"
+  - paper_ref: "Theorem 5.1 and the vector equation (5.1)"
+    declarations:
+      - "Orlicz.Christoffel.theorem_5_1_flow"
+    file: "Orlicz/ChristoffelEmbedding.lean"

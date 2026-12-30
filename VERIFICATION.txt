@@ -1,0 +1,360 @@
+Orlicz–Minkowski flows
+
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Lake version 5.0.0-src+8ace68f (Lean version 4.37.0)
+
+$ env LEAN_NUM_THREADS=1 lake build
+✔ [14779/14783] Built Orlicz.Counterexample (8.1s)
+✔ [14781/14783] Built Orlicz (22s)
+Build completed successfully (14783 jobs).
+
+$ lake env lean -j1 Verify.lean
+Checked 4144 declarations, including 3081 theorems, in 287 modules.
+Axioms used by the library: [Quot.sound, Classical.choice, propext]
+Checked 33 proof dependencies of Orlicz.theorem_2_1.
+Checked 16 proof dependencies of Orlicz.theorem_2_3_counterexample.
+Checked 22 proof dependencies of Orlicz.Counter.Time.time_maps.
+Checked 18 proof dependencies of Orlicz.Counter.Time.shoot.
+Checked 19 proof dependencies of Orlicz.Counter.solution.
+Checked 4 proof dependencies of Orlicz.theorem_2_3_full_convergence_false.
+Checked 7 proof dependencies of Orlicz.theorem_2_3_limit_set.
+Checked 18 proof dependencies of Orlicz.theorem_2_3_subsequence.
+Checked 13 proof dependencies of Orlicz.theorem_2_3.
+Checked 9 proof dependencies of Orlicz.proposition_4_6.
+Checked 17 proof dependencies of Orlicz.theorem_2_7.
+Checked 13 proof dependencies of Orlicz.theorem_2_6.
+Checked 18 proof dependencies of Orlicz.Christoffel.theorem_5_1.
+Checked 5 proof dependencies of Orlicz.Scalar.local_existence.
+Checked 5 proof dependencies of Orlicz.Scalar.Maximal.long_time.
+Checked 9 proof dependencies of Orlicz.gradient_obstruction.
+Checked 7 proof dependencies of Orlicz.theorem_2_1_geometric.
+Checked 3 proof dependencies of Orlicz.theorem_2_3_geometric_of_gradient.
+Checked 2 proof dependencies of Orlicz.theorem_2_3_geometric_subsequence.
+Checked 2 proof dependencies of Orlicz.remark_2_4_subsequence.
+Checked 14 proof dependencies of Orlicz.principal_identities.
+Checked 15 proof dependencies of Orlicz.Nonlocal.short.
+Checked 10 proof dependencies of Orlicz.Nonlocal.existence.
+Checked 9 proof dependencies of Orlicz.Nonlocal.higher.
+Checked 5 proof dependencies of Orlicz.theorem_2_6_even.
+Checked 6 proof dependencies of Orlicz.theorem_2_7_group.
+Checked 8 proof dependencies of Orlicz.Christoffel.theorem_5_1_flow.
+Checked 3 proof dependencies of Orlicz.theorem_2_7_symmetric.
+Checked 2 proof dependencies of Orlicz.theorem_2_7_general.
+Checked 2 proof dependencies of Orlicz.remark_2_2_a.
+Checked 3 proof dependencies of Orlicz.remark_2_2_b.
+Checked 2 proof dependencies of Orlicz.remark_2_2_c.
+Checked 4 proof dependencies of Orlicz.remark_2_2_d.
+Checked 3 proof dependencies of Orlicz.remark_2_2_integral.
+Checked 1 proof dependencies of Orlicz.Christoffel.elementary.
+Checked 5 proof dependencies of Orlicz.theorem_2_1_power_geometric.
+Checked 2 proof dependencies of Orlicz.theorem_2_6_power.
+Checked 3 proof dependencies of Orlicz.theorem_2_7_power.
+'Orlicz.theorem_2_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orlicz.theorem_2_3_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orlicz.theorem_2_3_limit_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orlicz.theorem_2_3_full_convergence_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orlicz.theorem_2_3_subsequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orlicz.theorem_2_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orlicz.proposition_4_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orlicz.theorem_2_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orlicz.theorem_2_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orlicz.Christoffel.theorem_5_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orlicz.Scalar.local_existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orlicz.Scalar.Maximal.long_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orlicz.gradient_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orlicz.theorem_2_1_geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orlicz.theorem_2_3_geometric_of_gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orlicz.theorem_2_3_geometric_subsequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orlicz.remark_2_4_subsequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orlicz.principal_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orlicz.Nonlocal.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orlicz.Nonlocal.existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orlicz.Nonlocal.higher' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orlicz.theorem_2_6_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orlicz.theorem_2_7_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orlicz.Christoffel.theorem_5_1_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orlicz.theorem_2_7_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orlicz.theorem_2_7_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orlicz.remark_2_2_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orlicz.remark_2_2_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orlicz.remark_2_2_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orlicz.remark_2_2_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orlicz.remark_2_2_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orlicz.Christoffel.elementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orlicz.theorem_2_1_power_geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orlicz.theorem_2_6_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orlicz.theorem_2_7_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+Orlicz.theorem_2_1 {n : ℕ} {ϕ : ℝ → ℝ} {μ : MeasureTheory.Measure (ChristoffelMinkowski.Spherical.Directions n)}
+  {f : Orlicz.Profile n} [MeasureTheory.IsFiniteMeasure μ] (hn : 0 < n) (d : Orlicz.Datum f μ) (P : Orlicz.Speed ϕ)
+  (M : Orlicz.Surface n) (hf : ∀ (u : ChristoffelMinkowski.Spherical.Directions n), f (Orlicz.opposite u) = f u)
+  (hs : Orlicz.OriginSymmetric M.K) (assumptions : Orlicz.EvenHypotheses μ ϕ M) :
+  ∃ X,
+    X.M 0 = M ∧
+      X.Normalized μ ϕ ∧
+        X.D = Set.Ici 0 ∧
+          X.SmoothTime ∧
+            (∀ t ∈ X.D,
+                ∀ (u : ChristoffelMinkowski.Spherical.Directions n),
+                  HasDerivWithinAt (fun z => (X.h z) u) (X.v f ϕ t u) X.D t) ∧
+              (∀ t ∈ X.D, Orlicz.OriginSymmetric (X.M t).K) ∧ ∃ L γ, X.Cluster f ϕ L γ ∧ Orlicz.OriginSymmetric L.K
+Orlicz.theorem_2_3_counterexample :
+  ∃ f ϕ M Z ν X ε a,
+    ChristoffelMinkowski.Paper.Smooth ⇑f ∧
+      (∀ (u : ChristoffelMinkowski.Spherical.Directions 2), 0 < f u) ∧
+        Orlicz.Speed ϕ ∧
+          Orlicz.SeparatedLimits f ϕ ∧
+            Filter.Tendsto (fun s => s ^ 2 * ϕ s) Filter.atTop (nhds 0) ∧
+              Filter.Tendsto (fun s => s ^ 2 * ϕ s) (nhdsWithin 0 (Set.Ioi 0)) Filter.atTop ∧
+                Orlicz.InitialEmbedding M Z ν ∧
+                  X.M 0 = M ∧
+                    X.Local ∧
+                      X.D = Set.Ici 0 ∧
+                        Nonempty (X.Evolution f ϕ) ∧
+                          X.StartsAt f ϕ Z ν ∧
+                            0 < ε ∧
+                              0 < a ∧
+                                a < Real.pi / 2 ∧
+                                  Orlicz.Counter.LimitArc X f ϕ ε a ∧
+                                    ¬Orlicz.Path.GradientInequality (Orlicz.dataMeasure f) f ϕ (Orlicz.fromOne ϕ) ∧
+                                      ∀ (Y : Orlicz.Path 2),
+                                        Y.Local →
+                                          Y.D = Set.Ici 0 →
+                                            Y.StartsAt f ϕ Z ν →
+                                              (∀ (t : ℝ), 0 ≤ t → Y.h t = X.h t) ∧
+                                                Orlicz.Counter.LimitArc Y f ϕ ε a ∧
+                                                  (¬∃ b,
+                                                        ∀ (u : ChristoffelMinkowski.Spherical.Directions 2),
+                                                          Filter.Tendsto (fun t => (Y.h t) u) Filter.atTop
+                                                            (nhds (b u))) ∧
+                                                    ¬∃ L, Orlicz.SmoothLimit Filter.atTop Y.M L
+Orlicz.theorem_2_3_limit_set :
+  ∃ f ϕ X ε a,
+    ChristoffelMinkowski.Paper.Smooth ⇑f ∧
+      (∀ (u : ChristoffelMinkowski.Spherical.Directions 2), 0 < f u) ∧
+        Orlicz.Speed ϕ ∧
+          Filter.Tendsto (fun s => s ^ 2 * ϕ s) Filter.atTop (nhds 0) ∧
+            Filter.Tendsto (fun s => s ^ 2 * ϕ s) (nhdsWithin 0 (Set.Ioi 0)) Filter.atTop ∧
+              0 < ε ∧
+                0 < a ∧
+                  a < Real.pi / 2 ∧
+                    X.D = Set.Ici 0 ∧
+                      X.SmoothTime ∧
+                        (∀ (t : ℝ),
+                            0 ≤ t →
+                              ∀ (u : ChristoffelMinkowski.Spherical.Directions 2),
+                                HasDerivWithinAt (fun s => (X.h s) u)
+                                  ((X.h t) u * (f u * ϕ ((X.h t) u) * (X.M t).σ u - 1)) (Set.Ici 0) t) ∧
+                          (∀ θ ∈ Set.Icc (-a) a,
+                              ∃ L,
+                                (∀ (u : ChristoffelMinkowski.Spherical.Directions 2),
+                                    L.h u =
+                                      1 + ε * ((↑u).ofLp 1 * (↑u).ofLp 2 ^ 2) +
+                                        1 / 4 * (Real.cos θ * (↑u).ofLp 0 + Real.sin θ * (↑u).ofLp 1)) ∧
+                                  Orlicz.Stationary f ϕ L 1 ∧
+                                    ∃ t,
+                                      Filter.Tendsto t Filter.atTop Filter.atTop ∧
+                                        (∀ (i : ℕ), 0 ≤ t i) ∧ Orlicz.SmoothLimit Filter.atTop (X.M ∘ t) L) ∧
+                            (∀ (t : ℕ → ℝ),
+                                Filter.Tendsto t Filter.atTop Filter.atTop →
+                                  (∀ (i : ℕ), 0 ≤ t i) →
+                                    ∀ (b : ChristoffelMinkowski.Spherical.Directions 2 → ℝ),
+                                      (∀ (u : ChristoffelMinkowski.Spherical.Directions 2),
+                                          Filter.Tendsto (fun i => (X.h (t i)) u) Filter.atTop (nhds (b u))) →
+                                        ∃ θ ∈ Set.Icc (-a) a,
+                                          ∀ (u : ChristoffelMinkowski.Spherical.Directions 2),
+                                            b u =
+                                              1 + ε * ((↑u).ofLp 1 * (↑u).ofLp 2 ^ 2) +
+                                                1 / 4 * (Real.cos θ * (↑u).ofLp 0 + Real.sin θ * (↑u).ofLp 1)) ∧
+                              ¬∃ b,
+                                  ∀ (u : ChristoffelMinkowski.Spherical.Directions 2),
+                                    Filter.Tendsto (fun t => (X.h t) u) Filter.atTop (nhds (b u))
+Orlicz.theorem_2_3_full_convergence_false :
+  ¬∀ (f : Orlicz.Profile 2) (ϕ : ℝ → ℝ),
+      ChristoffelMinkowski.Paper.Smooth ⇑f →
+        (∀ (u : ChristoffelMinkowski.Spherical.Directions 2), 0 < f u) →
+          Orlicz.Speed ϕ →
+            Orlicz.SeparatedLimits f ϕ →
+              ∀ (M : Orlicz.Surface 2)
+                (Z : C(ChristoffelMinkowski.Spherical.Directions 2, ChristoffelMinkowski.Spherical.Ambient 2))
+                (ν : ChristoffelMinkowski.Spherical.Directions 2 → ChristoffelMinkowski.Spherical.Directions 2),
+                Orlicz.InitialEmbedding M Z ν →
+                  ∃ X,
+                    X.M 0 = M ∧
+                      X.Local ∧
+                        X.D = Set.Ici 0 ∧
+                          X.StartsAt f ϕ Z ν ∧ ∃ L, Orlicz.Stationary f ϕ L 1 ∧ Orlicz.SmoothLimit Filter.atTop X.M L
+Orlicz.theorem_2_3_subsequence {n : ℕ} {ϕ : ℝ → ℝ}
+  {μ : MeasureTheory.Measure (ChristoffelMinkowski.Spherical.Directions n)} {f : Orlicz.Profile n}
+  [MeasureTheory.IsFiniteMeasure μ] (hn : 0 < n) (d : Orlicz.Datum f μ) (P : Orlicz.Speed ϕ)
+  (S : Orlicz.SeparatedLimits f ϕ) (M : Orlicz.Surface n) :
+  ∃ X, X.M 0 = M ∧ X.Local ∧ X.D = Set.Ici 0 ∧ Nonempty (X.Evolution f ϕ) ∧ X.Continuation ∧ ∃ L, X.Cluster f ϕ L 1
+Orlicz.theorem_2_3 {n : ℕ} {ϕ : ℝ → ℝ} {μ : MeasureTheory.Measure (ChristoffelMinkowski.Spherical.Directions n)}
+  {f : Orlicz.Profile n} [MeasureTheory.IsFiniteMeasure μ] (hn : 0 < n) (d : Orlicz.Datum f μ) (P : Orlicz.Speed ϕ)
+  (S : Orlicz.SeparatedLimits f ϕ) (M : Orlicz.Surface n)
+  (I : Orlicz.Path.GradientInequality μ f ϕ (Orlicz.fromOne ϕ)) :
+  ∃ X,
+    X.M 0 = M ∧
+      X.Local ∧
+        X.D = Set.Ici 0 ∧
+          X.SmoothTime ∧
+            (∀ t ∈ X.D,
+                ∀ (u : ChristoffelMinkowski.Spherical.Directions n),
+                  HasDerivWithinAt (fun z => (X.h z) u) (X.v f ϕ t u) X.D t) ∧
+              ∃ L, Orlicz.Stationary f ϕ L 1 ∧ Orlicz.SmoothLimit Filter.atTop X.M L
+Orlicz.theorem_2_7 {n : ℕ} {ϕ : ℝ → ℝ} {μ : MeasureTheory.Measure (ChristoffelMinkowski.Spherical.Directions n)}
+  [MeasureTheory.IsFiniteMeasure μ] {G : Orlicz.Symmetry n} (hn : 0 < n) (A : Orlicz.Approx.Assumption ϕ)
+  (hμ : Orlicz.Spanning μ) (hG : Orlicz.Approx.Orthogonal G) (hm : Orlicz.MeasureInvariant G μ) :
+  ∃ K γ, Orlicz.Admissible K ∧ Orlicz.Invariant G ⇑(Orlicz.supp K) ∧ 0 < γ ∧ Orlicz.WeakSolution μ ϕ K γ
+Orlicz.theorem_2_6 {n : ℕ} {ϕ : ℝ → ℝ} {μ : MeasureTheory.Measure (ChristoffelMinkowski.Spherical.Directions n)}
+  [MeasureTheory.IsFiniteMeasure μ] (hn : 0 < n) (A : Orlicz.Approx.Law ϕ) (hμ : Orlicz.FullSpan μ)
+  (hm : Orlicz.EvenMeasure μ) :
+  ∃ K γ,
+    Orlicz.Admissible K ∧
+      Orlicz.OriginSymmetric K ∧
+        (∀ (u : ChristoffelMinkowski.Spherical.Directions n), 0 < (Orlicz.supp K) u) ∧ 0 < γ ∧ Orlicz.Weighted μ ϕ K γ
+Orlicz.Christoffel.theorem_5_1 {n k : ℕ} {p : ℝ} {F : (Fin n → ℝ) → ℝ}
+  {f : ChristoffelMinkowski.Spherical.Ambient n → ℝ} (hn : 0 < n) (hk : 0 < k) (hp : ↑k + 1 < p)
+  (hf : ParabolicCurvature.PositiveSmooth f) (hroot : ParabolicCurvature.Evolution.SphericalTest f (p + ↑k - 1) 1)
+  (H : Orlicz.Christoffel.Assumption51 F) :
+  ∃ M, ∀ (x : ChristoffelMinkowski.Spherical.Directions n), f ↑x * M.s x ^ (1 - p) * (F fun i => (M.κ x i)⁻¹) ^ k = 1
+Orlicz.theorem_2_1_geometric {n : ℕ} {ϕ : ℝ → ℝ} {f : Orlicz.Profile n}
+  {Z : C(ChristoffelMinkowski.Spherical.Directions n, ChristoffelMinkowski.Spherical.Ambient n)}
+  {α : ChristoffelMinkowski.Spherical.Directions n → ChristoffelMinkowski.Spherical.Directions n} (hn : 0 < n)
+  (hf : ChristoffelMinkowski.Paper.Smooth ⇑f) (hp : ∀ (u : ChristoffelMinkowski.Spherical.Directions n), 0 < f u)
+  (P : Orlicz.Speed ϕ) (M : Orlicz.Surface n) (I : Orlicz.InitialEmbedding M Z α)
+  (he : ∀ (u : ChristoffelMinkowski.Spherical.Directions n), f (Orlicz.opposite u) = f u)
+  (hs : Orlicz.OriginSymmetric M.K) (A : Orlicz.EvenHypotheses (Orlicz.dataMeasure f) ϕ M) :
+  ∃ X,
+    X.M 0 = M ∧
+      X.Normalized (Orlicz.dataMeasure f) ϕ ∧
+        X.D = Set.Ici 0 ∧
+          X.StartsAt f ϕ Z α ∧
+            (∀ t ∈ X.D, Orlicz.OriginSymmetric (X.M t).K) ∧ ∃ L γ, X.Cluster f ϕ L γ ∧ Orlicz.OriginSymmetric L.K
+Orlicz.theorem_2_3_geometric_of_gradient {n : ℕ} {ϕ : ℝ → ℝ} {f : Orlicz.Profile n}
+  {Z : C(ChristoffelMinkowski.Spherical.Directions n, ChristoffelMinkowski.Spherical.Ambient n)}
+  {α : ChristoffelMinkowski.Spherical.Directions n → ChristoffelMinkowski.Spherical.Directions n} (hn : 0 < n)
+  (hf : ChristoffelMinkowski.Paper.Smooth ⇑f) (hp : ∀ (u : ChristoffelMinkowski.Spherical.Directions n), 0 < f u)
+  (P : Orlicz.Speed ϕ) (S : Orlicz.SeparatedLimits f ϕ) (M : Orlicz.Surface n) (I : Orlicz.InitialEmbedding M Z α)
+  (J : Orlicz.Path.GradientInequality (Orlicz.dataMeasure f) f ϕ (Orlicz.fromOne ϕ)) :
+  ∃ X,
+    X.M 0 = M ∧
+      X.Local ∧
+        X.D = Set.Ici 0 ∧ X.StartsAt f ϕ Z α ∧ ∃ L, Orlicz.Stationary f ϕ L 1 ∧ Orlicz.SmoothLimit Filter.atTop X.M L
+Orlicz.theorem_2_3_geometric_subsequence {n : ℕ} {ϕ : ℝ → ℝ} {f : Orlicz.Profile n}
+  {Z : C(ChristoffelMinkowski.Spherical.Directions n, ChristoffelMinkowski.Spherical.Ambient n)}
+  {α : ChristoffelMinkowski.Spherical.Directions n → ChristoffelMinkowski.Spherical.Directions n} (hn : 0 < n)
+  (hf : ChristoffelMinkowski.Paper.Smooth ⇑f) (hp : ∀ (u : ChristoffelMinkowski.Spherical.Directions n), 0 < f u)
+  (P : Orlicz.Speed ϕ) (S : Orlicz.SeparatedLimits f ϕ) (M : Orlicz.Surface n) (I : Orlicz.InitialEmbedding M Z α) :
+  ∃ X, X.M 0 = M ∧ X.Local ∧ X.D = Set.Ici 0 ∧ X.StartsAt f ϕ Z α ∧ ∃ L, X.Cluster f ϕ L 1
+Orlicz.theorem_2_6_even {n : ℕ} {ϕ : ℝ → ℝ} {μ : MeasureTheory.Measure (ChristoffelMinkowski.Spherical.Directions n)}
+  [MeasureTheory.IsFiniteMeasure μ] (hn : 0 < n) (A : Orlicz.Approx.Law ϕ)
+  (hμ : ∀ (v : ChristoffelMinkowski.Spherical.Directions n), ¬μ.support ⊆ {u | inner ℝ ↑v ↑u = 0})
+  (hm : ∀ (U : Set (ChristoffelMinkowski.Spherical.Directions n)), MeasurableSet U → μ (Orlicz.opposite '' U) = μ U) :
+  ∃ K γ,
+    Orlicz.Admissible K ∧
+      (fun x => -x) '' ↑K = ↑K ∧
+        (∀ (u : ChristoffelMinkowski.Spherical.Directions n), 0 < (Orlicz.supp K) u) ∧
+          0 < γ ∧
+            ((ConvexBody.areaMeasure n K).withDensity fun u => ENNReal.ofReal (ϕ ((Orlicz.supp K) u))) =
+              ENNReal.ofReal γ • μ
+Orlicz.theorem_2_7_group {n : ℕ} {ϕ : ℝ → ℝ} {μ : MeasureTheory.Measure (ChristoffelMinkowski.Spherical.Directions n)}
+  [MeasureTheory.IsFiniteMeasure μ] (hn : 0 < n) (A : Orlicz.Approx.Law ϕ)
+  (blow : Filter.Tendsto ϕ (nhdsWithin 0 (Set.Ioi 0)) Filter.atTop)
+  (hμ : ∀ (v : ChristoffelMinkowski.Spherical.Directions n), ¬μ.support ⊆ {u | inner ℝ ↑v ↑u ≤ 0})
+  (G : Subgroup (ChristoffelMinkowski.Spherical.Ambient n ≃ₗᵢ[ℝ] ChristoffelMinkowski.Spherical.Ambient n))
+  (hm :
+    ∀ R ∈ G,
+      ∀ (U : Set (ChristoffelMinkowski.Spherical.Directions n)),
+        MeasurableSet U → μ (⇑(ChristoffelMinkowski.Spherical.Newton.sphereIso R) '' U) = μ U) :
+  ∃ K γ,
+    Orlicz.Admissible K ∧
+      (∀ R ∈ G, ⇑R '' ↑K = ↑K) ∧
+        0 < γ ∧
+          ConvexBody.areaMeasure n K =
+            μ.withDensity fun u => ENNReal.ofReal (γ * Orlicz.reciprocal ϕ ((Orlicz.supp K) u))
+Orlicz.Christoffel.theorem_5_1_flow {n k : ℕ} {p : ℝ} {F : (Fin n → ℝ) → ℝ}
+  {f : ChristoffelMinkowski.Spherical.Ambient n → ℝ} (hn : 0 < n) (hk : 0 < k) (hp : ↑k + 1 < p)
+  (hf : ParabolicCurvature.PositiveSmooth f) (hroot : ParabolicCurvature.Evolution.SphericalTest f (p + ↑k - 1) 1)
+  (H : Orlicz.Christoffel.Assumption51 F) :
+  ∃ a u g W M,
+    0 < a ∧
+      ParabolicCurvature.Analysis.Converges u g ∧
+        (∀ (x : ChristoffelMinkowski.Spherical.Directions n),
+            Filter.Tendsto (fun t => (ChristoffelMinkowski.Embedding.support (W.x t)) x) Filter.atTop (nhds (M.s x))) ∧
+          (∀ (x : ChristoffelMinkowski.Spherical.Directions n), M.s x = g ↑x) ∧
+            ∀ (x : ChristoffelMinkowski.Spherical.Directions n),
+              f ↑x * M.s x ^ (1 - p) * (F fun i => (M.κ x i)⁻¹) ^ k = 1
+Orlicz.theorem_2_7_symmetric {n : ℕ} {ϕ : ℝ → ℝ}
+  {μ : MeasureTheory.Measure (ChristoffelMinkowski.Spherical.Directions n)} [MeasureTheory.IsFiniteMeasure μ]
+  (hn : 0 < n) (A : Orlicz.Approx.Law ϕ) (blow : Filter.Tendsto ϕ (nhdsWithin 0 (Set.Ioi 0)) Filter.atTop)
+  (hμ : ∀ (v : ChristoffelMinkowski.Spherical.Directions n), ¬μ.support ⊆ {u | inner ℝ ↑v ↑u ≤ 0}) :
+  ∃ K γ,
+    Orlicz.Admissible K ∧
+      0 < γ ∧
+        (ConvexBody.areaMeasure n K =
+            μ.withDensity fun u => ENNReal.ofReal (γ * Orlicz.reciprocal ϕ ((Orlicz.supp K) u))) ∧
+          ∀ (R : ChristoffelMinkowski.Spherical.Ambient n ≃ₗᵢ[ℝ] ChristoffelMinkowski.Spherical.Ambient n),
+            (∀ (U : Set (ChristoffelMinkowski.Spherical.Directions n)),
+                MeasurableSet U → μ (⇑(ChristoffelMinkowski.Spherical.Newton.sphereIso R) '' U) = μ U) →
+              ⇑R '' ↑K = ↑K
+Orlicz.theorem_2_7_general {n : ℕ} {ϕ : ℝ → ℝ} {μ : MeasureTheory.Measure (ChristoffelMinkowski.Spherical.Directions n)}
+  [MeasureTheory.IsFiniteMeasure μ] (hn : 0 < n) (A : Orlicz.Approx.Law ϕ)
+  (blow : Filter.Tendsto ϕ (nhdsWithin 0 (Set.Ioi 0)) Filter.atTop)
+  (hμ : ∀ (v : ChristoffelMinkowski.Spherical.Directions n), ¬μ.support ⊆ {u | inner ℝ ↑v ↑u ≤ 0}) :
+  ∃ K γ,
+    Orlicz.Admissible K ∧
+      0 < γ ∧
+        ConvexBody.areaMeasure n K = μ.withDensity fun u => ENNReal.ofReal (γ * Orlicz.reciprocal ϕ ((Orlicz.supp K) u))
+Orlicz.theorem_2_1_power_geometric {n : ℕ} {p : ℝ} {f : Orlicz.Profile n}
+  {Z : C(ChristoffelMinkowski.Spherical.Directions n, ChristoffelMinkowski.Spherical.Ambient n)}
+  {α : ChristoffelMinkowski.Spherical.Directions n → ChristoffelMinkowski.Spherical.Directions n} (hn : 0 < n)
+  (hp : -↑n - 1 < p) (hf : ChristoffelMinkowski.Paper.Smooth ⇑f)
+  (hpos : ∀ (u : ChristoffelMinkowski.Spherical.Directions n), 0 < f u) (M : Orlicz.Surface n)
+  (I : Orlicz.InitialEmbedding M Z α)
+  (he : ∀ (u : ChristoffelMinkowski.Spherical.Directions n), f (Orlicz.opposite u) = f u)
+  (hs : Orlicz.OriginSymmetric M.K) :
+  ∃ X,
+    X.M 0 = M ∧
+      X.Normalized (Orlicz.dataMeasure f) (Orlicz.powerSpeed p) ∧
+        X.D = Set.Ici 0 ∧
+          X.StartsAt f (Orlicz.powerSpeed p) Z α ∧
+            (∀ t ∈ X.D, Orlicz.OriginSymmetric (X.M t).K) ∧
+              ∃ L γ,
+                X.Cluster f (Orlicz.powerSpeed p) L γ ∧
+                  Orlicz.OriginSymmetric L.K ∧
+                    0 < γ ∧
+                      (∀ (u : ChristoffelMinkowski.Spherical.Directions n), f u * L.h u ^ (1 - p) * L.σ u = γ) ∧
+                        ((ConvexBody.areaMeasure n L.K).withDensity fun u => ENNReal.ofReal (L.h u ^ (1 - p))) =
+                          ENNReal.ofReal γ • Orlicz.dataMeasure f
+Orlicz.theorem_2_6_power {n : ℕ} {p : ℝ} {μ : MeasureTheory.Measure (ChristoffelMinkowski.Spherical.Directions n)}
+  [MeasureTheory.IsFiniteMeasure μ] (hn : 0 < n) (hp : 0 < p)
+  (hμ : ∀ (v : ChristoffelMinkowski.Spherical.Directions n), ¬μ.support ⊆ {u | inner ℝ ↑v ↑u = 0})
+  (hm : ∀ (U : Set (ChristoffelMinkowski.Spherical.Directions n)), MeasurableSet U → μ (Orlicz.opposite '' U) = μ U) :
+  ∃ K γ,
+    Orlicz.Admissible K ∧
+      (fun x => -x) '' ↑K = ↑K ∧
+        (∀ (u : ChristoffelMinkowski.Spherical.Directions n), 0 < (Orlicz.supp K) u) ∧
+          0 < γ ∧
+            ((ConvexBody.areaMeasure n K).withDensity fun u => ENNReal.ofReal ((Orlicz.supp K) u ^ (1 - p))) =
+              ENNReal.ofReal γ • μ
+Orlicz.theorem_2_7_power {n : ℕ} {p : ℝ} {μ : MeasureTheory.Measure (ChristoffelMinkowski.Spherical.Directions n)}
+  [MeasureTheory.IsFiniteMeasure μ] (hn : 0 < n) (hp : 1 < p)
+  (hμ : ∀ (v : ChristoffelMinkowski.Spherical.Directions n), ¬μ.support ⊆ {u | inner ℝ ↑v ↑u ≤ 0}) :
+  ∃ K γ,
+    Orlicz.Admissible K ∧
+      0 < γ ∧
+        (ConvexBody.areaMeasure n K = μ.withDensity fun u => ENNReal.ofReal (γ * (Orlicz.supp K) u ^ (p - 1))) ∧
+          ∀ (R : ChristoffelMinkowski.Spherical.Ambient n ≃ₗᵢ[ℝ] ChristoffelMinkowski.Spherical.Ambient n),
+            (∀ (U : Set (ChristoffelMinkowski.Spherical.Directions n)),
+                MeasurableSet U → μ (⇑(ChristoffelMinkowski.Spherical.Newton.sphereIso R) '' U) = μ U) →
+              ⇑R '' ↑K = ↑K
+Checked the complete types of 14 principal statements.
+
+$ lake env lean --run Replay.lean
+Found 13 repeated entries with identical declarations.
+Identical declaration in the imports: ChristoffelMinkowski.SpatialSchauder.variableJet.eq_1
+Identical declaration in the imports: ChristoffelMinkowski.SpatialSchauder.jet.eq_1
+Declarations identical to external imports: 2.
+Replaying 287 modules over 99 direct external imports.
+Kernel replay passed for 4129 declarations.
+Lean omitted 0 runtime implementations.

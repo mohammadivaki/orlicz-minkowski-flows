@@ -1,0 +1,17 @@
+name = "orlicz_minkowski_flows"
+version = "0.1.0"
+defaultTargets = ["Orlicz"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "parabolic_curvature_equations"
+git = "https://github.com/mohammadivaki/parabolic-curvature-equations.git"
+rev = "ecdf76c850430f8bfadd9f6d1077afb138571d32"
+
+[[lean_lib]]
+name = "Orlicz"
+allowNonModules = true
