@@ -23,8 +23,22 @@ The hypersurfaces lie in $\mathbb{R}^{n+1}$, with $n\geq 1$. We solve the scalar
 - [**Theorem 2.1**](Orlicz/Flows.lean#L52) · The normalized flow (2.1) exists for all $t\geq 0$ and converges smoothly along a sequence of times to an origin-symmetric solution of (1.2).
 - [**Theorem 2.3**](Orlicz/Flows.lean#L66) · For every admissible initial hypersurface, the flow (2.3) exists for all $t\geq 0$ and subconverges smoothly to a solution of (1.2) with $\gamma=1$. The whole flow converges under an [additional gradient inequality](Orlicz/Flows.lean#L77). Under the printed hypotheses, [full convergence can fail](Orlicz/Counterexample.lean#L58).
 - [**Counterexample to Theorem 2.3**](Orlicz/Counterexample.lean#L27) · In dimension two, for one prescribed initial embedding, the smooth subsequential limits form an [arc of distinct stationary translates](Orlicz/Counterexample.lean#L74). The support function has no pointwise limit.
-- [**Theorem 2.6**](Orlicz/MeasureEquality.lean#L121) · For an even measure whose support lies in no great subsphere, we construct an origin-symmetric convex body with positive support function satisfying $\varphi(h_K)\thinspace dS_K=\gamma\thinspace d\mu$.
-- [**Theorem 2.7**](Orlicz/MeasureEquality.lean#L159) · We solve $dS_K=\gamma\varphi(h_K)^{-1}\thinspace d\mu$ when the support of $\mu$ meets every open hemisphere. One [solution](Orlicz/MeasureEquality.lean#L139) has every orthogonal symmetry of $\mu$.
+- [**Theorem 2.6**](Orlicz/MeasureEquality.lean#L121) · For an even measure whose support lies in no great subsphere, we construct an origin-symmetric convex body with positive support function satisfying
+
+  <div align="center">
+
+  $\displaystyle \varphi(h_K)\thinspace dS_K=\gamma\thinspace d\mu.$
+
+  </div>
+- [**Theorem 2.7**](Orlicz/MeasureEquality.lean#L159) · We solve
+
+  <div align="center">
+
+  $\displaystyle dS_K=\gamma\varphi(h_K)^{-1}\thinspace d\mu$
+
+  </div>
+
+  when the support of $\mu$ meets every open hemisphere. One [solution](Orlicz/MeasureEquality.lean#L139) has every orthogonal symmetry of $\mu$.
 - [**Theorem 5.1**](Orlicz/ChristoffelEmbedding.lean#L42) · We construct the embeddings in (5.1) and prove smooth convergence in support coordinates to a [stationary hypersurface](Orlicz/Christoffel.lean#L44).
 
 [Orlicz.lean](Orlicz.lean) imports the project. The [project metadata](formalization.yaml) lists the main declarations.
@@ -39,7 +53,7 @@ The declarations below belong to the namespace `Orlicz`.
 - [Theorem 2.1](Orlicz/EvenFlow.lean#L148) · `theorem_2_1` covers all four alternatives for $\varphi$, including the strict initial entropy inequality in case (3-d). [`theorem_2_1_geometric`](Orlicz/Flows.lean#L52) prescribes the initial embedding.
 - [Theorem 2.3](Orlicz/Flows.lean#L66) · `theorem_2_3_geometric_subsequence` proves smooth subconvergence. [`theorem_2_3_geometric_of_gradient`](Orlicz/Flows.lean#L77) assumes the gradient inequality discussed below. The [counterexample](Orlicz/Counterexample.lean#L27) concerns the assertion of full convergence for a prescribed initial embedding.
 - [Theorems 2.6 and 2.7](Orlicz/MeasureEquality.lean#L121) · `theorem_2_6_even` and `theorem_2_7_general` express the equations as equalities of Borel measures. In Theorem 2.7 we extend $1/\varphi$ continuously by zero. The body contains the origin and has nonempty interior. [`theorem_2_7_group`](Orlicz/MeasureEquality.lean#L168) treats a prescribed group of symmetries.
-- [Power laws](Orlicz/Powers.lean) · The three $L_p$ results in the abstract cover the regular even problem for $p>-n-1$, the general even problem for $p>0$ and the general problem for $p>1$. In [Remark 2.4](Orlicz/Flows.lean#L89) smooth subconvergence suffices for existence in the regular problem when $p>n+1$.
+- [Power laws](Orlicz/Powers.lean) · The three $L_p$ results in the abstract cover the regular even problem for $p\gt -n-1$, the general even problem for $p\gt 0$ and the general problem for $p\gt 1$. In [Remark 2.4](Orlicz/Flows.lean#L89) smooth subconvergence suffices for existence in the regular problem when $p\gt n+1$.
 
 </details>
 
@@ -61,17 +75,21 @@ For (2.3), the [local operator](Orlicz/LocalJet.lean) is smooth and elliptic on 
 
 For (2.1), first prescribe a continuous coefficient $\eta$. Put $q(0)=0$, $q'=1-\eta$ and $h=e^q u$. The equation for $u$ is
 
-$$
-\partial_t u=f u\varphi(e^q u)e^{nq}\det(\nabla^2 u+u\bar{g})-u.
-$$
+<div align="center">
+
+$\displaystyle \partial_t u=f u\varphi(e^q u)e^{nq}\det(\nabla^2 u+u\bar{g})-u.$
+
+</div>
 
 Since the spherical gradient is tangent to the sphere, we may represent $q$ as the normal component of the gradient variable in the parabolic solver. In [ForcedOperator](Orlicz/ForcedOperator.lean) we verify ellipticity and recover the operator on the sphere. The [uniform existence time](Orlicz/ForcedUniform.lean) follows by linearizing at the limiting initial hypersurface and estimating the change of the initial support and the time integral in the Hölder norm. We differentiate the [rotated solution](Orlicz/ForcedSpatial.lean) to obtain spatial regularity and [undo the rescaling](Orlicz/ForcedScaling.lean).
 
 For $d\mu=d\theta/f$, the desired coefficient is
 
-$$
-\zeta(t)=\frac{(n+1)V(K_t)}{\int_{\mathbb{S}^n}h/\varphi(h)\thinspace d\mu}.
-$$
+<div align="center">
+
+$\displaystyle \zeta(t)=\frac{(n+1)V(K_t)}{\int_{\mathbb{S}^n}h/\varphi(h)\thinspace d\mu}.$
+
+</div>
 
 The [support ratio estimate](Orlicz/NormalizedShortRatio.lean) and [volume and moment bounds](Orlicz/NormalizedShortMultiplier.lean) make $\eta\mapsto\zeta$ a [contraction](Orlicz/NormalizedShort.lean) on a short interval. We prove [smoothness in time](Orlicz/NormalizedShortTime.lean) at the fixed point. For [uniqueness](Orlicz/NormalizedUnique.lean), we compare the product of the two opposite support ratios at independent directions. The terms involving the normalizations cancel.
 
@@ -104,10 +122,10 @@ For Theorem 2.7 the support of $\mu$ meets every open hemisphere. The integral o
 <details>
 <summary>§5 · The Christoffel–Minkowski equation</summary>
 
-For $p>k+1$ we assume that $w=f^{1/(p+k-1)}$ satisfies $\bar{\nabla}^2 w+w\bar{g}>0$. In [Assumption 5.1](Orlicz/ChristoffelSpeed.lean) we make explicit the symmetry of a function of the unordered principal radii and express strict monotonicity by positive first partial derivatives.
+For $p\gt k+1$ we assume that $w=f^{1/(p+k-1)}$ satisfies $\bar{\nabla}^2 w+w\bar{g}\gt 0$. In [Assumption 5.1](Orlicz/ChristoffelSpeed.lean) we make explicit the symmetry of a function of the unordered principal radii and express strict monotonicity by positive first partial derivatives.
 
-- **Steps 1–3** · We choose a [small initial sphere](Orlicz/ChristoffelBarriers.lean) on which $fh^{1-p}F^k>1$. Spherical barriers bound $h$ on both sides. By (5.3) and the [maximum principle](Orlicz/ChristoffelQuotient.lean) we bound $fh^{1-p}F^k$ and then $F$.
-- **Steps 4–5** · We estimate the largest eigenvalue of $r^{-1}/h$, where $r$ is the radius tensor. The [inverse matrix calculation](Orlicz/ChristoffelInverse.lean) and inverse concavity yield a positive lower bound for the radii. Since $F_*$ vanishes on the boundary of the positive cone, we obtain an [upper bound](Orlicz/ChristoffelBounds.lean) for the largest radius.
+- **Steps 1–3** · We choose a [small initial sphere](Orlicz/ChristoffelBarriers.lean) on which $fh^{1-p}F^k\gt 1$. Spherical barriers bound $h$ on both sides. By (5.3) and the [maximum principle](Orlicz/ChristoffelQuotient.lean) we bound $fh^{1-p}F^k$ and then $F$.
+- **Steps 4–5** · We estimate the largest eigenvalue of $r^{-1}/h$, where $r$ is the radius tensor. The [inverse matrix calculation](Orlicz/ChristoffelInverse.lean) and inverse concavity yield a positive lower bound for the radii. Since $F_{\ast}$ vanishes on the boundary of the positive cone, we obtain an [upper bound](Orlicz/ChristoffelBounds.lean) for the largest radius.
 - **Steps 6–7** · The [polar equation](Orlicz/ChristoffelDualFlow.lean) is concave in the Hessian. Higher regularity and continuation yield [long-time existence](Orlicz/ChristoffelExistence.lean). The [positive speed and its time integral](Orlicz/ChristoffelMonotone.lean) determine the pointwise limit. Smooth compactness yields smooth convergence and [stationarity](Orlicz/ChristoffelStationary.lean). The [limiting hypersurface](Orlicz/ChristoffelEmbedding.lean) satisfies $fh^{1-p}F^k=1$.
 
 </details>
@@ -119,53 +137,81 @@ For $p>k+1$ we assume that $w=f^{1/(p+k-1)}$ satisfies $\bar{\nabla}^2 w+w\bar{g
 
 For (2.3) let $\Phi(s)=\int_1^s\frac{1}{\varphi(r)}\thinspace dr$ and $d\mu=d\theta/f$, where $d\theta$ is spherical area. The functional and its gradient with respect to spherical area are
 
-$$
-E(K)=V(K)-\int_{\mathbb{S}^n}\Phi(h_K)\thinspace d\mu, \qquad \nabla E(K)=\sigma_n-\frac{1}{f\varphi(h_K)}.
-$$
+<div align="center">
+
+$`\displaystyle \begin{gathered}E(K)=V(K)-\int_{\mathbb{S}^n}\Phi(h_K)\thinspace d\mu,\\[0.4em]\nabla E(K)=\sigma_n-\frac{1}{f\varphi(h_K)}.\end{gathered}`$
+
+</div>
 
 On pp. 12–13 the authors establish an [angle estimate](Orlicz/Angle.lean#L105) between $\partial_t h$ and $\nabla E$. [Andrews, §6](https://math.jhu.edu/~js/Math745/andrews.pdf#page=22) also uses a Łojasiewicz inequality obtained from real analyticity. The corresponding argument for conformal flows uses a separate gradient estimate as well. See [Guan, Proposition 11.5](https://www.math.mcgill.ca/guan/zheda0508.pdf).
 
-For the [length estimate](Orlicz/Length.lean#L21) we state the additional hypothesis [`Path.GradientInequality`](Orlicz/Gradient.lean#L49) explicitly. For every stationary hypersurface $L$ with $\gamma=1$ there are $C>0$ and $0<\theta<1$ such that along every smoothly convergent sequence $K_i\to L$, for all sufficiently large $i$ with $E(K_i)\le E(L)$,
+For the [length estimate](Orlicz/Length.lean#L21) we state the additional hypothesis [`Path.GradientInequality`](Orlicz/Gradient.lean#L49) explicitly. For every stationary hypersurface $L$ with $\gamma=1$ there are $C\gt 0$ and $0\lt \theta\lt 1$ such that along every smoothly convergent sequence $K_i\to L$, for all sufficiently large $i$ with $E(K_i)\leq E(L)$,
 
-$$
-(E(L)-E(K_i))^{1-\theta}\le C\lVert\nabla E(K_i)\rVert_{L^2(\mathbb{S}^n)}.
-$$
+<div align="center">
+
+$\displaystyle (E(L)-E(K_i))^{1-\theta}\leq C\lVert\nabla E(K_i)\rVert_{L^2(\mathbb{S}^n)}.$
+
+</div>
 
 In fact, [`Path.full_limit`](Orlicz/Local.lean#L31) uses this inequality only near one stationary subsequential limit $L$. By smooth compactness, the estimate holds along the flow at large times whenever the support is sufficiently close to $h_L$ in the uniform norm. If the flow were to leave this neighborhood after arbitrarily late visits to $L$, we could take a smooth limit at the [first exit times](Orlicz/Exit.lean#L9). The [length estimate up to the exit time](Orlicz/IntervalLength.lean#L15) implies that this limit agrees with $L$ against every continuous test function. This contradicts the [fixed positive distance at the exit times](Orlicz/Trapping.lean#L22). The same estimate on the tail and [smooth compactness](Orlicz/Pairings.lean) yield convergence.
 
 **Why smoothness does not imply the gradient inequality.**
 
-In [`gradient_obstruction`](Orlicz/Flat.lean#L73) we take $f=1$. Let $\chi$ be a smooth cutoff with values in $[0,1]$, equal to one on $[1,2]$ and zero near zero and infinity. Put $D(x)=x^{-2}e^{-1/x}$ for $x>0$ and $D(x)=0$ for $x\le 0$. Define the [speed](Orlicz/FlatSpeed.lean) by
+In [`gradient_obstruction`](Orlicz/Flat.lean#L73) we take $f=1$. Let $\chi$ be a smooth cutoff with values in $[0,1]$, equal to one on $[1,2]$ and zero near zero and infinity. Put $D(x)=x^{-2}e^{-1/x}$ for $x\gt 0$ and $D(x)=0$ for $x\leq 0$. Define the [speed](Orlicz/FlatSpeed.lean) by
 
-$$
-\frac{1}{\varphi(s)}=\chi(s)\bigl(s^n+D(s-1)\bigr)+(1-\chi(s))s^{n+1}.
-$$
+<div align="center">
 
-Near both ends of the interval $(0,\infty)$ we have $s^n\varphi(s)=1/s$. Thus the hypotheses of Theorem 2.3 hold and the unit sphere is stationary. Write $B$ for the unit ball and $m$ for the area of $\mathbb{S}^n$. For $0<x\le 1$,
+$\displaystyle \frac{1}{\varphi(s)}=\chi(s)\bigl(s^n+D(s-1)\bigr)+(1-\chi(s))s^{n+1}.$
 
-$$
-E(B)-E((1+x)B)=m e^{-1/x},\qquad \lVert\nabla E((1+x)B)\rVert_{L^2}=\sqrt{m}\thinspace x^{-2}e^{-1/x}.
-$$
+</div>
 
-The gradient inequality would imply $m^{1/2-\theta}x^2e^{\theta/x}\le C$. For every $\theta>0$, the expression $m^{1/2-\theta}x^2e^{\theta/x}$ tends to infinity as $x\downarrow 0$. Thus the gradient inequality fails near the stationary sphere.
+Near both ends of the interval $(0,\infty)$ we have $s^n\varphi(s)=1/s$. Thus the hypotheses of Theorem 2.3 hold and the unit sphere is stationary. Write $B$ for the unit ball and $m$ for the area of $\mathbb{S}^n$. For $0\lt x\leq 1$,
+
+<div align="center">
+
+$`\displaystyle \begin{gathered}E(B)-E((1+x)B)=m e^{-1/x},\\[0.4em]\lVert\nabla E((1+x)B)\rVert_{L^2}=\sqrt{m}\thinspace x^{-2}e^{-1/x}.\end{gathered}`$
+
+</div>
+
+The gradient inequality would imply $m^{1/2-\theta}x^2e^{\theta/x}\leq C$. For every $\theta\gt 0$, the expression $m^{1/2-\theta}x^2e^{\theta/x}$ tends to infinity as $x\downarrow 0$. Thus the gradient inequality fails near the stationary sphere.
 
 **The counterexample to Theorem 2.3.**
 
-In [`theorem_2_3_limit_set`](Orlicz/Counterexample.lean#L74) we write out the support equation and describe all its subsequential limits. On $\mathbb{S}^2$ put $R=1/4$, $H(u)=1+\varepsilon u_2u_3^2$ and $f=1/\det(\nabla^2 H+HI)$. For small $\varepsilon>0$ the radii of curvature of $H$ are positive. Translation leaves the radii unchanged. Write
+In [`theorem_2_3_limit_set`](Orlicz/Counterexample.lean#L74) we write out the support equation and describe all its subsequential limits. On $\mathbb{S}^2$ put $R=1/4$, $H(u)=1+\varepsilon u_2u_3^2$ and
 
-$$
-H_{x,y}(u)=H(u)+(R+x)(u_1\cos y+u_2\sin y).
-$$
+<div align="center">
+
+$\displaystyle f=\frac{1}{\det(\nabla^2 H+HI)}.$
+
+</div>
+
+For small $\varepsilon\gt 0$ the radii of curvature of $H$ are positive. Translation leaves the radii unchanged. Write
+
+<div align="center">
+
+$\displaystyle H_{x,y}(u)=H(u)+(R+x)(u_1\cos y+u_2\sin y).$
+
+</div>
 
 We take $\varphi=1$ on $[1-R,1+R]$ and $\varphi(s)=s^{-3}$ near zero and infinity. Since the range of $H_{0,y}$ is $[1-R,1+R]$, each $H_{0,y}$ is [stationary](Orlicz/CounterCapsEnergy.lean). Thus $s^2\varphi(s)$ tends to $+\infty$ at zero and to $0$ at infinity.
 
-For small $x>0$, $H_{x,y}$ leaves this interval on [two spherical caps](Orlicz/CounterCaps.lean). We choose $1/\varphi$ just beyond the two endpoints by solving a [system of Volterra integral equations](Orlicz/CounterVolSystem.lean). For small $a>0$ put $\eta(x)=e^{-1/x^4}$ and $\gamma(x)=a\sin(\log x)$. We choose the perturbations to prescribe the [leading velocity](Orlicz/CounterVol.lean) $-\eta(x)(1,\gamma'(x))$ along $y=\gamma(x)$. The [bounds on all derivatives](Orlicz/CounterVolRegular.lean) allow us to extend the perturbations smoothly by zero.
+For small $x\gt 0$, $H_{x,y}$ leaves this interval on [two spherical caps](Orlicz/CounterCaps.lean). We choose $1/\varphi$ just beyond the two endpoints by solving a [system of Volterra integral equations](Orlicz/CounterVolSystem.lean). For small $a\gt 0$ put $\eta(x)=e^{-1/x^4}$ and $\gamma(x)=a\sin(\log x)$. We choose the perturbations to prescribe the [leading velocity](Orlicz/CounterVol.lean) $-\eta(x)(1,\gamma'(x))$ along $y=\gamma(x)$. The [bounds on all derivatives](Orlicz/CounterVolRegular.lean) allow us to extend the perturbations smoothly by zero.
 
-We must still account for the deformation of the surface as it moves. We restrict the equation to functions even in $u_3$ and write $h=H_{x,y}+\beta H_{x,y}+w$. Here $w$ is orthogonal to $H_{x,y}$, $u_1$ and $u_2$ with respect to the measure $(f H_{x,y})^{-1}d\omega$. The [solution map](Orlicz/CounterTime.lean) at time $T$ controls the error in the translation variables and the evolution of $\beta$ and $w$. By [shooting](Orlicz/CounterShooting.lean) we choose one initial pair $(y_0,\beta_0)$ with $w_0=0$ such that the parameters at times $kT$ satisfy
+We must still account for the deformation of the surface as it moves. We restrict the equation to functions even in $u_3$ and write
 
-$$
-x_k\downarrow 0,\qquad |y_k-a\sin(\log x_k)|\leq \sqrt{\eta(x_k)}.
-$$
+<div align="center">
+
+$\displaystyle h=H_{x,y}+\beta H_{x,y}+w.$
+
+</div>
+
+Here $w$ is orthogonal to $H_{x,y}$, $u_1$ and $u_2$ with respect to the measure $(f H_{x,y})^{-1}d\omega$. The [solution map](Orlicz/CounterTime.lean) at time $T$ controls the error in the translation variables and the evolution of $\beta$ and $w$. By [shooting](Orlicz/CounterShooting.lean) we choose one initial pair $(y_0,\beta_0)$ with $w_0=0$ such that the parameters at times $kT$ satisfy
+
+<div align="center">
+
+$\displaystyle x_k\downarrow 0,\quad |y_k-a\sin(\log x_k)|\leq \sqrt{\eta(x_k)}.$
+
+</div>
 
 Since $\log x_{k+1}-\log x_k\to 0$, the [subsequential limits of the angles](Orlicz/CounterOscillation.lean) fill $[-a,a]$. The [estimates between successive times](Orlicz/CounterTrack.lean) exclude any further pointwise limits. By smooth compactness, every $H_{0,y}$ with $|y|\leq a$ occurs as a smooth subsequential limit. In particular, the two endpoint supports differ by $2R\sin(a)u_2$.
 
@@ -200,12 +246,24 @@ In the [counterexample](Orlicz/Counterexample.lean#L27) for $n=2$, the smooth su
 
 ### 3. Lemma 4.3, p. 15
 
-The term $-\phi(\varepsilon)$ should be removed from the right-hand side of (4.6). Otherwise the upper bound can fail at $s=0$. Indeed, by Remark 4.2, $\phi_\varepsilon(0)-\phi(0)=\phi(2\varepsilon)$. Thus (4.6) would imply $\phi(\varepsilon)\leq (2\varepsilon)^{n+1+\varepsilon}$. For $\varphi(s)=s^{-1/2}$ we have $\phi(\varepsilon)=\tfrac{2}{3}\varepsilon^{3/2}$, which violates this inequality for small $\varepsilon$.
-
-The [calculation on p. 15](Orlicz/ApproxEnergy.lean#L110) is valid for $s\geq 2\varepsilon$. For $0\leq s<2\varepsilon$ we integrate (4.4) from $0$ to $s$. In view of (4.3) and (4.5), we obtain the [corrected estimate](Orlicz/ApproxEnergy.lean#L118)
+The term $-\phi(\varepsilon)$ should be removed from the right-hand side of (4.6). Otherwise the upper bound can fail at $s=0$. Indeed, by Remark 4.2, we have
 
 $$
-0\leq \phi_\varepsilon(s)-\phi(s) \leq (2\varepsilon)^{n+1+\varepsilon}+\phi(2\varepsilon), \qquad s\geq 0.
+\phi_\varepsilon(0)-\phi(0)=\phi(2\varepsilon).
+$$
+
+Thus (4.6) would imply
+
+$$
+\phi(\varepsilon)\leq (2\varepsilon)^{n+1+\varepsilon}.
+$$
+
+For $\varphi(s)=s^{-1/2}$ we have $\phi(\varepsilon)=\tfrac{2}{3}\varepsilon^{3/2}$, which violates this inequality for small $\varepsilon$.
+
+The [calculation on p. 15](Orlicz/ApproxEnergy.lean#L110) is valid for $s\geq 2\varepsilon$. For $0\leq s\lt 2\varepsilon$ we integrate (4.4) from $0$ to $s$. In view of (4.3) and (4.5), we obtain the [corrected estimate](Orlicz/ApproxEnergy.lean#L118)
+
+$$
+0\leq \phi_\varepsilon(s)-\phi(s)\leq (2\varepsilon)^{n+1+\varepsilon}+\phi(2\varepsilon), \quad s\geq 0.
 $$
 
 Since $\phi(2\varepsilon)\to 0$ as $\varepsilon\downarrow 0$, we have [uniform convergence](Orlicz/ApproxUniform.lean#L32) of $\phi_\varepsilon$ to $\phi$ on $[0,\infty)$. The other two uniform limits in Lemma 4.3 follow from (4.7) and (4.8).
@@ -216,7 +274,13 @@ The proof states that for each fixed $i$ the normalized flow $M_{t,i}$ converges
 
 ### 5. Assumption 5.1, p. 21
 
-A normalization factor is missing in the example. With the convention on p. 21, $\sigma_k(1,\ldots,1)=\binom{n}{k}$. To satisfy $F(1,\ldots,1)=1$, take the [normalized function](Orlicz/ChristoffelElementary.lean#L24) $F=(\sigma_k/\binom{n}{k})^{1/k}$. The statement and proof of Theorem 5.1 are unchanged.
+A normalization factor is missing in the example. With the convention on p. 21, $\sigma_k(1,\ldots,1)=\binom{n}{k}$. To satisfy $F(1,\ldots,1)=1$, take the [normalized function](Orlicz/ChristoffelElementary.lean#L24)
+
+$$
+F=\left(\frac{\sigma_k}{\binom{n}{k}}\right)^{1/k}.
+$$
+
+The statement and proof of Theorem 5.1 are unchanged.
 
 ## Build and Verification
 
