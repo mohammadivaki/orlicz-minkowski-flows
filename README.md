@@ -240,9 +240,7 @@ In the [counterexample](Orlicz/Counterexample.lean#L27) for $n=2$, the smooth su
 
 ### 3. Lemma 4.3, p. 15
 
-The term $-\phi(\varepsilon)$ should be removed from the right-hand side of (4.6). Otherwise the upper bound can fail at $s=0$. Indeed, by Remark 4.2, we have $\phi_\varepsilon(0)-\phi(0)=\phi(2\varepsilon)$.
-
-Thus (4.6) would imply
+The term $-\phi(\varepsilon)$ should be removed from the right-hand side of (4.6). Otherwise the upper bound can fail at $s=0$. Indeed, by Remark 4.2, we have $\phi_\varepsilon(0)-\phi(0)=\phi(2\varepsilon)$. Thus (4.6) would imply
 
 $$
 \phi(\varepsilon)\leq (2\varepsilon)^{n+1+\varepsilon}.
