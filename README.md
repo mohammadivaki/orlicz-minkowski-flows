@@ -230,7 +230,7 @@ Four files adapt estimates from PaperLib under the [Apache License 2.0](LICENSE-
 
 ### 1. Lemma 3.5, p. 11
 
-The line following $\bar{\nabla}\chi=0$ should read $\bar{\nabla}\log(f\varphi(h)\sigma_n)=\bar{\nabla}\log(1-\varepsilon\rho^2/2)$. In Lean we [bound](Orlicz/RegularityUpper.lean#L85) $\sigma_n$ directly at a maximum of $\chi$.
+The line following $\bar{\nabla}\chi=0$ should read $\bar{\nabla}\log(f\varphi(h)\sigma_n)=\bar{\nabla}\log(1-\varepsilon\rho^2/2)$.
 
 ### 2. Theorem 2.3, p. 13
 
