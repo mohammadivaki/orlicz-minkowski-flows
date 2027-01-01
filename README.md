@@ -230,13 +230,7 @@ Four files adapt estimates from PaperLib under the [Apache License 2.0](LICENSE-
 
 ### 1. Lemma 3.5, p. 11
 
-The line following $\bar{\nabla}\chi=0$ contains two typos. At a maximum of $\chi$ we have
-
-$$
-\bar{\nabla}\log(f\varphi(h)\sigma_n)=\bar{\nabla}\log(1-\varepsilon\rho^2/2).
-$$
-
-The reciprocal in the printed line reverses the sign, and $\varepsilon^2$ should be $\varepsilon$. On p. 12 the authors already use the correct sign. We follow the same maximum principle argument in Lean. At the maximum of $\chi$ we apply the arithmetic–geometric mean inequality to [bound](Orlicz/RegularityUpper.lean#L85) $\sigma_n$ without first deriving a differential inequality for $\max\chi$.
+The line following $\bar{\nabla}\chi=0$ should read $\bar{\nabla}\log(f\varphi(h)\sigma_n)=\bar{\nabla}\log(1-\varepsilon\rho^2/2)$. In Lean we [bound](Orlicz/RegularityUpper.lean#L85) $\sigma_n$ directly at a maximum of $\chi$.
 
 ### 2. Theorem 2.3, p. 13
 
@@ -266,7 +260,7 @@ $$
 0\leq \phi_\varepsilon(s)-\phi(s)\leq (2\varepsilon)^{n+1+\varepsilon}+\phi(2\varepsilon), \quad s\geq 0.
 $$
 
-Since $\phi(2\varepsilon)\to 0$ as $\varepsilon\downarrow 0$, we have [uniform convergence](Orlicz/ApproxUniform.lean#L32) of $\phi_\varepsilon$ to $\phi$ on $[0,\infty)$. The other two uniform limits in Lemma 4.3 follow from (4.7) and (4.8).
+Since $\phi(2\varepsilon)\to 0$ as $\varepsilon\downarrow 0$, we have [uniform convergence](Orlicz/ApproxUniform.lean#L32) of $\phi_\varepsilon$ to $\phi$ on $[0,\infty)$.
 
 ### 4. Theorem 2.6, p. 20
 
