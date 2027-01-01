@@ -1,6 +1,6 @@
 # Formalization of `doi:10.1007/s00526-020-01886-3`
 
-> **Version formalized** · The [published journal article](https://doi.org/10.1007/s00526-020-01886-3) (2021), pp. 1–25. The theorem numbers, equation numbers and page references follow this edition.
+> **Version formalized** · The [journal article](https://doi.org/10.1007/s00526-020-01886-3) (2021), pp. 1–25. Numbering and page references follow this edition.
 
 Lean 4 (`v4.37.0`) formalization of *Orlicz–Minkowski flows* by Paul Bryan, Mohammad N. Ivaki and Julian Scheuer.
 
@@ -11,8 +11,9 @@ Lean 4 (`v4.37.0`) formalization of *Orlicz–Minkowski flows* by Paul Bryan, Mo
 - **Title** · *Orlicz–Minkowski flows*
 - **Authors** · Paul Bryan, Mohammad N. Ivaki and Julian Scheuer
 - **Source** · *Calculus of Variations and Partial Differential Equations* **60** (2021), article 41 · [DOI 10.1007/s00526-020-01886-3](https://doi.org/10.1007/s00526-020-01886-3)
-- **Copyright of the journal article** · © 2021 Paul Bryan, Mohammad N. Ivaki and Julian Scheuer. The article is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-- **Adaptation** · The Lean proofs and this guide were prepared with OpenAI Codex. The formalization uses [Parabolic approaches to curvature equations](https://github.com/mohammadivaki/parabolic-curvature-equations/tree/ecdf76c850430f8bfadd9f6d1077afb138571d32) and [Christoffel–Minkowski flows](https://github.com/mohammadivaki/christoffel-minkowski-flows/tree/e518bbe000a462e6dac9d06202b9f852d061632e). The [formalization notes](#formalization-notes) explain the corrections to the journal version.
+- **Copyright** · © 2021 Paul Bryan, Mohammad N. Ivaki and Julian Scheuer.
+- **Source paper license** · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- **Adaptation** · The Lean proofs and documentation were prepared with AI assistance (OpenAI Codex). The formalization uses [Parabolic approaches to curvature equations](https://github.com/mohammadivaki/parabolic-curvature-equations/tree/ecdf76c850430f8bfadd9f6d1077afb138571d32) and [Christoffel–Minkowski flows](https://github.com/mohammadivaki/christoffel-minkowski-flows/tree/e518bbe000a462e6dac9d06202b9f852d061632e). The [formalization notes](#formalization-notes) explain the corrections to the journal version.
 - **Formalization license** · The project has no repository-wide license. The four modules adapted from PaperLib are covered by the [Apache License 2.0](LICENSE-PaperLib). Their headers record the sources and changes.
 
 ## Architecture
@@ -35,10 +36,10 @@ The declarations below belong to the namespace `Orlicz`.
 <details>
 <summary>§2 · Main declarations and hypotheses</summary>
 
-- [Theorem 2.1](Orlicz/EvenFlow.lean#L148). `theorem_2_1` covers all four alternatives for $\varphi$, including the strict initial entropy inequality in case (3-d). [`theorem_2_1_geometric`](Orlicz/Flows.lean#L52) prescribes the initial embedding.
-- [Theorem 2.3](Orlicz/Flows.lean#L66). `theorem_2_3_geometric_subsequence` proves smooth subconvergence. [`theorem_2_3_geometric_of_gradient`](Orlicz/Flows.lean#L77) assumes the gradient inequality discussed below. The [counterexample](Orlicz/Counterexample.lean#L27) concerns the assertion of full convergence for a prescribed initial embedding.
-- [Theorems 2.6 and 2.7](Orlicz/MeasureEquality.lean#L121). `theorem_2_6_even` and `theorem_2_7_general` express the equations as equalities of Borel measures. In Theorem 2.7 we extend $1/\varphi$ continuously by zero. The body contains the origin and has nonempty interior. [`theorem_2_7_group`](Orlicz/MeasureEquality.lean#L168) treats a prescribed group of symmetries.
-- [Power laws](Orlicz/Powers.lean). The three $L_p$ results in the abstract cover the regular even problem for $p>-n-1$, the general even problem for $p>0$ and the general problem for $p>1$. In [Remark 2.4](Orlicz/Flows.lean#L89) smooth subconvergence suffices for existence in the regular problem when $p>n+1$.
+- [Theorem 2.1](Orlicz/EvenFlow.lean#L148) · `theorem_2_1` covers all four alternatives for $\varphi$, including the strict initial entropy inequality in case (3-d). [`theorem_2_1_geometric`](Orlicz/Flows.lean#L52) prescribes the initial embedding.
+- [Theorem 2.3](Orlicz/Flows.lean#L66) · `theorem_2_3_geometric_subsequence` proves smooth subconvergence. [`theorem_2_3_geometric_of_gradient`](Orlicz/Flows.lean#L77) assumes the gradient inequality discussed below. The [counterexample](Orlicz/Counterexample.lean#L27) concerns the assertion of full convergence for a prescribed initial embedding.
+- [Theorems 2.6 and 2.7](Orlicz/MeasureEquality.lean#L121) · `theorem_2_6_even` and `theorem_2_7_general` express the equations as equalities of Borel measures. In Theorem 2.7 we extend $1/\varphi$ continuously by zero. The body contains the origin and has nonempty interior. [`theorem_2_7_group`](Orlicz/MeasureEquality.lean#L168) treats a prescribed group of symmetries.
+- [Power laws](Orlicz/Powers.lean) · The three $L_p$ results in the abstract cover the regular even problem for $p>-n-1$, the general even problem for $p>0$ and the general problem for $p>1$. In [Remark 2.4](Orlicz/Flows.lean#L89) smooth subconvergence suffices for existence in the regular problem when $p>n+1$.
 
 </details>
 
@@ -81,10 +82,10 @@ Once the support functions, the normalization and the radii are bounded above an
 <details>
 <summary>§3 · Support, curvature and convergence estimates</summary>
 
-- **Lemmas 3.1–3.2.** In [PrincipalProof](Orlicz/PrincipalProof.lean) we prove the time and spatial derivative identities in a principal frame. The proofs include Jacobi's determinant identity, the Codazzi identity and the second derivatives of the inverse radius tensor. In [FirstVariation](Orlicz/FirstVariation.lean) we differentiate volume and entropy. The symmetry of the Newton linearization and homogeneity yield the volume derivative. In [Dissipation](Orlicz/Dissipation.lean) we derive (3.3)–(3.5) and the equality condition.
-- **Lemma 3.3.** We integrate over spherical caps in [cases (3-a), (3-b) and (3-d)](Orlicz/Caps.lean). For [case (3-c)](Orlicz/Polar.lean) we bound the polar volume product, estimate the measure of an equatorial strip and apply Hölder's inequality. The volume lower bound and width estimate yield a positive lower bound for $h$. For (2.3) we apply the [maximum principle](Orlicz/Barriers.lean) at the extrema of $h$. The [power examples](Orlicz/EvenPowers.lean) include the integral estimates of Remark 2.2.
-- **Lemmas 3.4–3.6.** We apply the maximum principle to $\log(\Theta\sigma_n)-A\rho^2/2$ for the [lower bound](Orlicz/RegularityLower.lean) on $\sigma_n$ and to $f\varphi\sigma_n/(1-\varepsilon\rho^2/2)$ for the [upper bound](Orlicz/RegularityUpper.lean). The [estimate](Orlicz/Regularity.lean) for $\log\lVert W\rVert-\alpha\log h$ then yields two-sided bounds for the principal curvatures.
-- **Subconvergence.** The monotone functional is bounded above. We choose times tending to infinity along which the dissipation tends to zero. By the support bounds the [unweighted integral](Orlicz/Unweighted.lean) of $(\partial_t h)^2$ tends to zero along the same sequence. [Smooth compactness and stationarity](Orlicz/Convergence.lean) yield the limit. The limit in (2.1) inherits the [initial symmetry](Orlicz/Symmetry.lean).
+- **Lemmas 3.1–3.2** · In [PrincipalProof](Orlicz/PrincipalProof.lean) we prove the time and spatial derivative identities in a principal frame. The proofs include Jacobi's determinant identity, the Codazzi identity and the second derivatives of the inverse radius tensor. In [FirstVariation](Orlicz/FirstVariation.lean) we differentiate volume and entropy. The symmetry of the Newton linearization and homogeneity yield the volume derivative. In [Dissipation](Orlicz/Dissipation.lean) we derive (3.3)–(3.5) and the equality condition.
+- **Lemma 3.3** · We integrate over spherical caps in [cases (3-a), (3-b) and (3-d)](Orlicz/Caps.lean). For [case (3-c)](Orlicz/Polar.lean) we bound the polar volume product, estimate the measure of an equatorial strip and apply Hölder's inequality. The volume lower bound and width estimate yield a positive lower bound for $h$. For (2.3) we apply the [maximum principle](Orlicz/Barriers.lean) at the extrema of $h$. The [power examples](Orlicz/EvenPowers.lean) include the integral estimates of Remark 2.2.
+- **Lemmas 3.4–3.6** · We apply the maximum principle to $\log(\Theta\sigma_n)-A\rho^2/2$ for the [lower bound](Orlicz/RegularityLower.lean) on $\sigma_n$ and to $f\varphi\sigma_n/(1-\varepsilon\rho^2/2)$ for the [upper bound](Orlicz/RegularityUpper.lean). The [estimate](Orlicz/Regularity.lean) for $\log\lVert W\rVert-\alpha\log h$ then yields two-sided bounds for the principal curvatures.
+- **Subconvergence** · The monotone functional is bounded above. We choose times tending to infinity along which the dissipation tends to zero. By the support bounds the [unweighted integral](Orlicz/Unweighted.lean) of $(\partial_t h)^2$ tends to zero along the same sequence. [Smooth compactness and stationarity](Orlicz/Convergence.lean) yield the limit. The limit in (2.1) inherits the [initial symmetry](Orlicz/Symmetry.lean).
 
 </details>
 
@@ -105,9 +106,9 @@ For Theorem 2.7 the support of $\mu$ meets every open hemisphere. The integral o
 
 For $p>k+1$ we assume that $w=f^{1/(p+k-1)}$ satisfies $\bar{\nabla}^2 w+w\bar{g}>0$. In [Assumption 5.1](Orlicz/ChristoffelSpeed.lean) we make explicit the symmetry of a function of the unordered principal radii and express strict monotonicity by positive first partial derivatives.
 
-- **Steps 1–3.** We choose a [small initial sphere](Orlicz/ChristoffelBarriers.lean) on which $fh^{1-p}F^k>1$. Spherical barriers bound $h$ on both sides. By (5.3) and the [maximum principle](Orlicz/ChristoffelQuotient.lean) we bound $fh^{1-p}F^k$ and then $F$.
-- **Steps 4–5.** We estimate the largest eigenvalue of $r^{-1}/h$, where $r$ is the radius tensor. The [inverse matrix calculation](Orlicz/ChristoffelInverse.lean) and inverse concavity yield a positive lower bound for the radii. Since $F_*$ vanishes on the boundary of the positive cone, we obtain an [upper bound](Orlicz/ChristoffelBounds.lean) for the largest radius.
-- **Steps 6–7.** The [polar equation](Orlicz/ChristoffelDualFlow.lean) is concave in the Hessian. Higher regularity and continuation yield [long-time existence](Orlicz/ChristoffelExistence.lean). The [positive speed and its time integral](Orlicz/ChristoffelMonotone.lean) determine the pointwise limit. Smooth compactness yields smooth convergence and [stationarity](Orlicz/ChristoffelStationary.lean). The [limiting hypersurface](Orlicz/ChristoffelEmbedding.lean) satisfies $fh^{1-p}F^k=1$.
+- **Steps 1–3** · We choose a [small initial sphere](Orlicz/ChristoffelBarriers.lean) on which $fh^{1-p}F^k>1$. Spherical barriers bound $h$ on both sides. By (5.3) and the [maximum principle](Orlicz/ChristoffelQuotient.lean) we bound $fh^{1-p}F^k$ and then $F$.
+- **Steps 4–5** · We estimate the largest eigenvalue of $r^{-1}/h$, where $r$ is the radius tensor. The [inverse matrix calculation](Orlicz/ChristoffelInverse.lean) and inverse concavity yield a positive lower bound for the radii. Since $F_*$ vanishes on the boundary of the positive cone, we obtain an [upper bound](Orlicz/ChristoffelBounds.lean) for the largest radius.
+- **Steps 6–7** · The [polar equation](Orlicz/ChristoffelDualFlow.lean) is concave in the Hessian. Higher regularity and continuation yield [long-time existence](Orlicz/ChristoffelExistence.lean). The [positive speed and its time integral](Orlicz/ChristoffelMonotone.lean) determine the pointwise limit. Smooth compactness yields smooth convergence and [stationarity](Orlicz/ChristoffelStationary.lean). The [limiting hypersurface](Orlicz/ChristoffelEmbedding.lean) satisfies $fh^{1-p}F^k=1$.
 
 </details>
 
@@ -168,7 +169,7 @@ $$
 
 Since $\log x_{k+1}-\log x_k\to 0$, the [subsequential limits of the angles](Orlicz/CounterOscillation.lean) fill $[-a,a]$. The [estimates between successive times](Orlicz/CounterTrack.lean) exclude any further pointwise limits. By smooth compactness, every $H_{0,y}$ with $|y|\leq a$ occurs as a smooth subsequential limit. In particular, the two endpoint supports differ by $2R\sin(a)u_2$.
 
-**Details of the Lean proof.** We use explicit local coordinates on the caps. For the linearization with $\varphi=1$, the growing eigenfunction is $H_{x,y}$ itself, with eigenvalue $2$. We prove [weighted decay](Orlicz/CounterDecay.lean) at $\varepsilon=x=y=0$ by spherical harmonics, obtain [contraction](Orlicz/CounterContract.lean) in $C^{2,\alpha}$ by parabolic Schauder estimates and extend the contraction to nearby parameters by continuity. The [two-dimensional Poincaré–Miranda theorem](Orlicz/CounterMiranda.lean) follows from a counting argument on a grid. We identify the solution on each time interval with the [global smooth solution](Orlicz/CounterBridge.lean) by uniqueness and use the smooth compactness already proved for (2.3).
+**Details of the Lean proof** · We use explicit local coordinates on the caps. For the linearization with $\varphi=1$, the growing eigenfunction is $H_{x,y}$ itself, with eigenvalue $2$. We prove [weighted decay](Orlicz/CounterDecay.lean) at $\varepsilon=x=y=0$ by spherical harmonics, obtain [contraction](Orlicz/CounterContract.lean) in $C^{2,\alpha}$ by parabolic Schauder estimates and extend the contraction to nearby parameters by continuity. The [two-dimensional Poincaré–Miranda theorem](Orlicz/CounterMiranda.lean) follows from a counting argument on a grid. We identify the solution on each time interval with the [global smooth solution](Orlicz/CounterBridge.lean) by uniqueness and use the smooth compactness already proved for (2.3).
 
 </details>
 
@@ -219,7 +220,7 @@ A normalization factor is missing in the example. With the convention on p. 21, 
 
 ## Build and Verification
 
-With [elan](https://github.com/leanprover/elan) installed, run the following commands at the project root.
+With [elan](https://github.com/leanprover/elan) installed, run the following commands at the repository root.
 
 ```sh
 lake exe cache get
@@ -228,7 +229,9 @@ lake env lean -j1 Verify.lean
 lake env lean --run Replay.lean
 ```
 
-The [toolchain](lean-toolchain) and [manifest](lake-manifest.json) pin Lean 4.37.0, mathlib and the dependencies, including PaperLib and TauCeti. [Verify.lean](Verify.lean) checks 4,144 declaration entries, including 3,081 theorems in 287 modules. It checks the complete types of 14 principal statements and traces 337 dependencies across 38 proofs. The library uses no `sorry`, `admit` or custom axioms. The only axioms are `propext`, `Classical.choice` and `Quot.sound`.
+The [toolchain](lean-toolchain) selects Lean 4.37.0. The [manifest](lake-manifest.json) pins mathlib, `parabolic_curvature_equations` and `christoffel_minkowski_flows`. The Christoffel–Minkowski project includes the [PaperLib and TauCeti sources](https://github.com/mohammadivaki/christoffel-minkowski-flows/blob/e518bbe000a462e6dac9d06202b9f852d061632e/Vendor/README.md).
+
+[Verify.lean](Verify.lean) checks 4,144 declaration entries, including 3,081 theorems in 287 modules. It checks the complete types of 14 principal statements and traces 337 dependencies across 38 proofs. The library uses no `sorry`, `admit` or custom axioms. The only axioms used are `propext`, `Classical.choice` and `Quot.sound`.
 
 [Replay.lean](Replay.lean) rechecks 4,129 distinct declarations in the Lean kernel over the external imports. The [verification transcript](VERIFICATION.txt) records 13 repeated entries and two declarations identical to external imports.
 
