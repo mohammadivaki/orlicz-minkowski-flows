@@ -13,7 +13,7 @@ Lean 4 (`v4.37.0`) formalization of *Orlicz–Minkowski flows* by Paul Bryan, Mo
 - **Source** · *Calculus of Variations and Partial Differential Equations* **60** (2021), article 41 · [DOI 10.1007/s00526-020-01886-3](https://doi.org/10.1007/s00526-020-01886-3)
 - **Copyright** · © 2021 Paul Bryan, Mohammad N. Ivaki and Julian Scheuer.
 - **Source paper license** · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-- **Adaptation** · The Lean proofs and documentation were prepared with AI assistance (OpenAI Codex). The formalization uses [Parabolic approaches to curvature equations](https://github.com/mohammadivaki/parabolic-curvature-equations/tree/ecdf76c850430f8bfadd9f6d1077afb138571d32) and [Christoffel–Minkowski flows](https://github.com/mohammadivaki/christoffel-minkowski-flows/tree/e518bbe000a462e6dac9d06202b9f852d061632e). The [formalization notes](#formalization-notes) explain the corrections to the journal version.
+- **Adaptation** · The Lean proofs and documentation were prepared with AI assistance. The formalization uses [Parabolic approaches to curvature equations](https://github.com/mohammadivaki/parabolic-curvature-equations/tree/ecdf76c850430f8bfadd9f6d1077afb138571d32) and [Christoffel–Minkowski flows](https://github.com/mohammadivaki/christoffel-minkowski-flows/tree/e518bbe000a462e6dac9d06202b9f852d061632e). The [formalization notes](#formalization-notes) explain the corrections to the journal version.
 - **Formalization license** · The project has no repository-wide license. The four modules adapted from PaperLib are covered by the [Apache License 2.0](LICENSE-PaperLib). Their headers record the sources and changes.
 
 ## Architecture
